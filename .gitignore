@@ -1,0 +1,12 @@
+# Build output and generated reports
+target/
+allure-report/
+
+# The API under test, when it is checked out next to the suite
+/api/
+
+# IDE and OS files
+.idea/
+*.iml
+.vscode/
+.DS_Store
