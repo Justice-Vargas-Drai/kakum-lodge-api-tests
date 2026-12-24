@@ -58,6 +58,11 @@ jobs:
             kakum-lodge-api-tests "-Dapi.baseUri=$API_BASE_URI"
 
       # The steps below also run after a failed test, which is when the report matters most
+      # The container writes the results as root, so hand them to the user that runs the next steps
+      - name: Make the results readable
+        if: ${{ !cancelled() }}
+        run: sudo chown -R "$USER" target
+
       - name: Set up Node.js for the Allure command
         if: ${{ !cancelled() }}
         uses: actions/setup-node@v7
