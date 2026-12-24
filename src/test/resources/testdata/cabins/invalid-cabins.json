@@ -1,0 +1,5 @@
+[
+  {"scenario": "blank name", "field": "name", "request": {"name": " ", "sleeps": 4, "nightlyRate": 250.5}},
+  {"scenario": "sleeps 0", "field": "sleeps", "request": {"name": "Treetop", "sleeps": 0, "nightlyRate": 250.5}},
+  {"scenario": "rate below zero", "field": "nightlyRate", "request": {"name": "Treetop", "sleeps": 4, "nightlyRate": -0.01}}
+]
