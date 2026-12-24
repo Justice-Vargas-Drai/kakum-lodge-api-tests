@@ -1,6 +1,6 @@
 # Kakum Lodge API: Test Plan
 
-**Author and owner:** Justice Drai | **Version:** 1.0 | **Last updated:** 22 Dec 2026
+**Author and owner:** Justice Drai | **Version:** 1.1 | **Last updated:** 24 Dec 2026
 
 ## 1. Introduction
 
@@ -67,7 +67,7 @@ Unless a row says otherwise, the precondition is a new cabin created by the test
 | --- | --- | --- | --- | --- | --- | --- |
 | TC-QTE-001 | GET `/api/cabins/{cabinId}/quote` | Quote a free stay | Positive | Cabin is free | Days 10-13 | 200, `available: true`, total 751.50 |
 | TC-QTE-002 | GET `/api/cabins/{cabinId}/quote` | Quote a taken stay | Edge | Cabin booked for days 10 to 13 | Days 10-13 | 200, `available: false`, taken dates |
-| TC-QTE-003 | GET `/api/cabins/{cabinId}/quote` | Invalid dates | Negative | Cabin is free | 31 nights; no check-out | 400, error body |
+| TC-QTE-003 | GET `/api/cabins/{cabinId}/quote` | Invalid dates | Negative | Cabin is free | Check-in yesterday; 31 nights; check-out same day; check-out earlier; no check-out | 400, error body |
 | TC-QTE-004 | GET `/api/cabins/{cabinId}/quote` | Unknown cabin | Negative | Cabin does not exist | Valid dates | 404, error body |
 | TC-HIS-001 | GET `/api/bookings/{id}/history` | Read a booking's full history | Positive | Booking created, changed, deleted | Booking id | 200, `CREATED`, `CHANGED`, `DELETED` in order |
 | TC-HIS-002 | GET `/api/bookings/{id}/history` | Unknown booking | Negative | Booking never existed | Unknown id | 404, error body |
