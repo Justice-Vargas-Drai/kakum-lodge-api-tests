@@ -1,0 +1,60 @@
+name: api-tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  API_REPOSITORY: Justice-Vargas-Drai/spring-web-c-kakum-lodge
+  API_BASE_URI: http://localhost:8080
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the test suite
+        uses: actions/checkout@v7
+
+      - name: Check out the API under test
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ env.API_REPOSITORY }}
+          path: api
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Build and start the API
+        run: |
+          (cd api && ./mvnw -B -q -DskipTests package)
+          java -jar api/target/*.jar > api.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            if curl -sf "$API_BASE_URI/v3/api-docs" > /dev/null; then
+              echo "API is up"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "The API did not start within a minute"
+          cat api.log
+          exit 1
+
+      - name: Run the test suite
+        run: mvn -B test "-Dapi.baseUri=$API_BASE_URI"
+
+      - name: Publish the raw results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results
+          path: |
+            target/allure-results
+            target/surefire-reports
