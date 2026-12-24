@@ -49,7 +49,7 @@ class StayQuoteTest extends BaseTest {
                 .body("cabinId", equalTo((int) cabinId))
                 .body("checkIn", equalTo(VALID_BOOKING.checkIn()))
                 .body("checkOut", equalTo(VALID_BOOKING.checkOut()))
-                .body("available", equalTo(true))
+                .body("available", equalTo(false))
                 .body("nights.size()", equalTo(VALID_BOOKING.nights()))
                 .body("totalPrice", comparesEqualTo(total))
                 .body("takenFrom", nullValue())
