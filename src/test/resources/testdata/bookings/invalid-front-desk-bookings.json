@@ -1,0 +1,4 @@
+[
+  {"scenario": "no guests", "message": "Invalid request", "booking": {"checkInDays": 10, "checkOutDays": 13, "guests": 0, "guestName": "Ama Serwaa", "phone": "0244000000"}},
+  {"scenario": "check-out on the check-in day", "message": "Check-out must be after check-in", "booking": {"checkInDays": 10, "checkOutDays": 10, "guests": 2, "guestName": "Ama Serwaa", "phone": "0244000000"}}
+]
