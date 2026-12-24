@@ -1,0 +1,7 @@
+[
+  {"scenario": "check-in today", "booking": {"checkInDays": 0, "checkOutDays": 1, "guests": 2, "guestName": "Ama Serwaa", "phone": "0244000000"}},
+  {"scenario": "longest stay, 30 nights", "booking": {"checkInDays": 1, "checkOutDays": 31, "guests": 2, "guestName": "Ama Serwaa", "phone": "0244000000"}},
+  {"scenario": "smallest party, 1 guest", "booking": {"checkInDays": 10, "checkOutDays": 13, "guests": 1, "guestName": "Ama Serwaa", "phone": "0244000000"}},
+  {"scenario": "longest name, 100 characters", "booking": {"checkInDays": 10, "checkOutDays": 13, "guests": 2, "guestName": "Ama SerwaaAma SerwaaAma SerwaaAma SerwaaAma SerwaaAma SerwaaAma SerwaaAma SerwaaAma SerwaaAma Serwaa", "phone": "0244000000"}},
+  {"scenario": "longest key, 255 characters", "keyLength": 255, "booking": {"checkInDays": 10, "checkOutDays": 13, "guests": 2, "guestName": "Ama Serwaa", "phone": "0244000000"}}
+]

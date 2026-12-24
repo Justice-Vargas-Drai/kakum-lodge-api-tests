@@ -1,0 +1,4 @@
+[
+  {"scenario": "arrives the day the other guest leaves", "booking": {"checkInDays": 13, "checkOutDays": 15, "guests": 2, "guestName": "Ama Serwaa", "phone": "0244000000"}},
+  {"scenario": "leaves the day the other guest arrives", "booking": {"checkInDays": 8, "checkOutDays": 10, "guests": 2, "guestName": "Ama Serwaa", "phone": "0244000000"}}
+]

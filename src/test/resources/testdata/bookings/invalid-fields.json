@@ -1,0 +1,9 @@
+[
+  {"scenario": "no guests", "field": "guests", "booking": {"checkInDays": 10, "checkOutDays": 13, "guests": 0, "guestName": "Ama Serwaa", "phone": "0244000000"}},
+  {"scenario": "blank name", "field": "guestName", "booking": {"checkInDays": 10, "checkOutDays": 13, "guests": 2, "guestName": " ", "phone": "0244000000"}},
+  {"scenario": "name of 101 characters", "field": "guestName", "booking": {"checkInDays": 10, "checkOutDays": 13, "guests": 2, "guestName": "Ama SerwaaAma SerwaaAma SerwaaAma SerwaaAma SerwaaAma SerwaaAma SerwaaAma SerwaaAma SerwaaAma Serwaa!", "phone": "0244000000"}},
+  {"scenario": "phone with 9 digits", "field": "phone", "booking": {"checkInDays": 10, "checkOutDays": 13, "guests": 2, "guestName": "Ama Serwaa", "phone": "024400000"}},
+  {"scenario": "phone with 11 digits", "field": "phone", "booking": {"checkInDays": 10, "checkOutDays": 13, "guests": 2, "guestName": "Ama Serwaa", "phone": "02440000000"}},
+  {"scenario": "phone not starting with 0", "field": "phone", "booking": {"checkInDays": 10, "checkOutDays": 13, "guests": 2, "guestName": "Ama Serwaa", "phone": "1244000000"}},
+  {"scenario": "no check-in", "field": "checkIn", "booking": {"checkOutDays": 13, "guests": 2, "guestName": "Ama Serwaa", "phone": "0244000000"}}
+]

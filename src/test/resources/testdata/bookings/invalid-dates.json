@@ -1,0 +1,6 @@
+[
+  {"scenario": "check-in yesterday", "message": "Check-in cannot be in the past", "booking": {"checkInDays": -1, "checkOutDays": 2, "guests": 2, "guestName": "Ama Serwaa", "phone": "0244000000"}},
+  {"scenario": "31 nights, one over the limit", "message": "A stay can be at most 30 nights", "booking": {"checkInDays": 1, "checkOutDays": 32, "guests": 2, "guestName": "Ama Serwaa", "phone": "0244000000"}},
+  {"scenario": "check-out on the check-in day", "message": "Check-out must be after check-in", "booking": {"checkInDays": 10, "checkOutDays": 10, "guests": 2, "guestName": "Ama Serwaa", "phone": "0244000000"}},
+  {"scenario": "check-out before check-in", "message": "Check-out must be after check-in", "booking": {"checkInDays": 10, "checkOutDays": 9, "guests": 2, "guestName": "Ama Serwaa", "phone": "0244000000"}}
+]
