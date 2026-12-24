@@ -5,7 +5,6 @@ import com.kakum.lodge.api.specs.Endpoints;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 import io.qameta.allure.TmsLink;
-import io.restassured.http.ContentType;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -34,7 +33,7 @@ class ReadCabinTest extends BaseTest {
                 .get(Endpoints.CABIN, cabinId)
         .then()
                 .spec(matches(HTTP_OK, "cabin"))
-                .body("id", equalTo((int) cabinId))
+                .body("id", equalTo(Math.toIntExact(cabinId)))
                 .body("name", equalTo(VALID_CABIN.name()))
                 .body("sleeps", equalTo(VALID_CABIN.sleeps()))
                 .body("nightlyRate", comparesEqualTo(VALID_CABIN.nightlyRate()));
@@ -51,9 +50,8 @@ class ReadCabinTest extends BaseTest {
         .when()
                 .get(Endpoints.CABINS)
         .then()
-                .statusCode(HTTP_OK)
-                .contentType(ContentType.JSON)
-                .body("id", hasItem((int) cabinId));
+                .spec(matches(HTTP_OK, "cabin-list"))
+                .body("id", hasItem(Math.toIntExact(cabinId)));
     }
 
     @Test

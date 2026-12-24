@@ -33,8 +33,8 @@ class ReadBookingTest extends BaseTest {
                 .get(Endpoints.BOOKING, bookingId)
         .then()
                 .spec(matches(HTTP_OK, "booking"))
-                .body("id", equalTo((int) bookingId))
-                .body("cabinId", equalTo((int) cabinId))
+                .body("id", equalTo(Math.toIntExact(bookingId)))
+                .body("cabinId", equalTo(Math.toIntExact(cabinId)))
                 .body("checkIn", equalTo(VALID_BOOKING.checkIn()))
                 .body("checkOut", equalTo(VALID_BOOKING.checkOut()))
                 .body("guests", equalTo(VALID_BOOKING.guests()))
@@ -56,9 +56,10 @@ class ReadBookingTest extends BaseTest {
         .when()
                 .get(Endpoints.BOOKINGS)
         .then()
-                .statusCode(HTTP_OK)
-                .body("id", contains((int) bookingId))
-                .body("cabinId", contains((int) cabinId));
+                .spec(matches(HTTP_OK, "booking-list"))
+                // The cabin is new, so its own booking must be the only one listed
+                .body("id", contains(Math.toIntExact(bookingId)))
+                .body("cabinId", contains(Math.toIntExact(cabinId)));
     }
 
     @Test
