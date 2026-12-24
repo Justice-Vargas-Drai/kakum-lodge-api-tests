@@ -1,0 +1,51 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["eventId", "type", "channel", "occurredAt", "idempotencyKey", "booking"],
+    "properties": {
+      "eventId": {"type": "integer"},
+      "type": {"enum": ["IMPORTED", "CREATED", "CHANGED", "DELETED"]},
+      "channel": {"enum": ["FRONT_DESK", "GUEST_APP", "SYSTEM"]},
+      "occurredAt": {"type": "string"},
+      "idempotencyKey": {"type": ["string", "null"]},
+      "booking": {
+        "type": "object",
+        "required": [
+          "id",
+          "cabinId",
+          "checkIn",
+          "checkOut",
+          "guests",
+          "guestName",
+          "phone",
+          "nights",
+          "totalPrice"
+        ],
+        "properties": {
+          "id": {"type": "integer"},
+          "cabinId": {"type": "integer"},
+          "checkIn": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+          "checkOut": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+          "guests": {"type": "integer"},
+          "guestName": {"type": "string"},
+          "phone": {"type": "string"},
+          "nights": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["night", "rate"],
+              "properties": {
+                "night": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+                "rate": {"type": "number"}
+              }
+            }
+          },
+          "totalPrice": {"type": ["number", "null"]}
+        }
+      }
+    }
+  }
+}
