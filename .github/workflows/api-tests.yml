@@ -10,6 +10,7 @@ permissions:
 env:
   API_REPOSITORY: Justice-Vargas-Drai/spring-web-c-kakum-lodge
   API_BASE_URI: http://localhost:8080
+  ALLURE_VERSION: 3.34.1
 
 jobs:
   test:
@@ -47,8 +48,34 @@ jobs:
           cat api.log
           exit 1
 
-      - name: Run the test suite
-        run: mvn -B test "-Dapi.baseUri=$API_BASE_URI"
+      - name: Build the test suite's image
+        run: docker build -t kakum-lodge-api-tests .
+
+      - name: Run the test suite in its container
+        run: |
+          docker run --rm --network host \
+            -v "$PWD/target:/suite/target" \
+            kakum-lodge-api-tests "-Dapi.baseUri=$API_BASE_URI"
+
+      # The steps below also run after a failed test, which is when the report matters most
+      - name: Set up Node.js for the Allure command
+        if: ${{ !cancelled() }}
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Generate the Allure report
+        if: ${{ !cancelled() }}
+        run: >
+          npx --yes "allure@$ALLURE_VERSION" awesome target/allure-results
+          --single-file --name "Kakum Lodge API tests" --output allure-report
+
+      - name: Publish the Allure report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: allure-report
+          path: allure-report
 
       - name: Publish the raw results
         if: ${{ !cancelled() }}
