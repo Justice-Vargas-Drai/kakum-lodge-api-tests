@@ -1,0 +1,4 @@
+[
+  { "scenario": "smallest cabin, sleeps 1", "request": { "name": "Single", "sleeps": 1, "nightlyRate": 250.50 } },
+  { "scenario": "lowest rate, 0.00", "request": { "name": "Staff cabin", "sleeps": 2, "nightlyRate": 0.00 } }
+]
