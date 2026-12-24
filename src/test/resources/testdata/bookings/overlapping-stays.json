@@ -1,0 +1,7 @@
+[
+  {"scenario": "exactly the same nights", "booking": {"checkInDays": 10, "checkOutDays": 13, "guests": 2, "guestName": "Ama Serwaa", "phone": "0244000000"}},
+  {"scenario": "shares only the first night", "booking": {"checkInDays": 8, "checkOutDays": 11, "guests": 2, "guestName": "Ama Serwaa", "phone": "0244000000"}},
+  {"scenario": "shares only the last night", "booking": {"checkInDays": 12, "checkOutDays": 14, "guests": 2, "guestName": "Ama Serwaa", "phone": "0244000000"}},
+  {"scenario": "falls inside the stay", "booking": {"checkInDays": 11, "checkOutDays": 12, "guests": 2, "guestName": "Ama Serwaa", "phone": "0244000000"}},
+  {"scenario": "surrounds the stay", "booking": {"checkInDays": 9, "checkOutDays": 14, "guests": 2, "guestName": "Ama Serwaa", "phone": "0244000000"}}
+]
