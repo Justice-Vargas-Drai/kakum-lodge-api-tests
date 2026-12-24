@@ -40,8 +40,8 @@ class DeleteCabinTest extends BaseTest {
     }
 
     @Test
-    @TmsLink("TC-CAB-008")
-    @DisplayName("TC-CAB-008: an unknown cabin cannot be deleted")
+    @TmsLink("TC-CAB-011")
+    @DisplayName("TC-CAB-011: an unknown cabin cannot be deleted")
     @Description("Deleting a cabin that does not exist is a 404.")
     void unknownCabinIsNotFound() {
         given().spec(API)

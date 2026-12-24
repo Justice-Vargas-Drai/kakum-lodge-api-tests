@@ -40,8 +40,8 @@ class DeleteBookingTest extends BaseTest {
     }
 
     @Test
-    @TmsLink("TC-BKG-007")
-    @DisplayName("TC-BKG-007: an unknown booking cannot be deleted")
+    @TmsLink("TC-BKG-012")
+    @DisplayName("TC-BKG-012: an unknown booking cannot be deleted")
     @Description("Deleting a booking that does not exist is a 404.")
     void unknownBookingIsNotFound() {
         given().spec(API)

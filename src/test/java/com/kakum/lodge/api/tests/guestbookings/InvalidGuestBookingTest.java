@@ -107,8 +107,8 @@ class InvalidGuestBookingTest extends BaseTest {
     }
 
     @Test
-    @TmsLink("TC-GBK-011")
-    @DisplayName("TC-GBK-011: a cabin id that is not a number is refused")
+    @TmsLink("TC-GBK-012")
+    @DisplayName("TC-GBK-012: a cabin id that is not a number is refused")
     @Description("The error must name the part of the address that is wrong.")
     void nonNumericCabinIdIsRefused() {
         given().spec(API)

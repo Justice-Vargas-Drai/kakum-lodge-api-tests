@@ -59,7 +59,8 @@ Unless a row says otherwise, the precondition is a new cabin created by the test
 | TC-GBK-008 | Invalid fields | Negative | Cabin is free | 0 guests; blank name; 101-character name; phone with 9 digits, 11 digits or not starting with 0; no check-in | 400, `fields` names the field |
 | TC-GBK-009 | Invalid key | Negative | Cabin is free | No key; blank key; 256-character key | 400, error body |
 | TC-GBK-010 | Unknown cabin | Negative | Cabin does not exist | Valid booking | 404, error body |
-| TC-GBK-011 | Unreadable request | Negative | Cabin is free | Broken JSON; cabin id `abc` | 400, error body |
+| TC-GBK-011 | Body that is not JSON | Negative | Cabin is free | Broken JSON | 400, error body |
+| TC-GBK-012 | Cabin id that is not a number | Negative | None | Cabin id `abc` | 400, `fields` names `cabinId` |
 
 ### 5.2 Quote and history
 
@@ -67,8 +68,9 @@ Unless a row says otherwise, the precondition is a new cabin created by the test
 | --- | --- | --- | --- | --- | --- | --- |
 | TC-QTE-001 | GET `/api/cabins/{cabinId}/quote` | Quote a free stay | Positive | Cabin is free | Days 10-13 | 200, `available: true`, total 751.50 |
 | TC-QTE-002 | GET `/api/cabins/{cabinId}/quote` | Quote a taken stay | Edge | Cabin booked for days 10 to 13 | Days 10-13 | 200, `available: false`, taken dates |
-| TC-QTE-003 | GET `/api/cabins/{cabinId}/quote` | Invalid dates | Negative | Cabin is free | Check-in yesterday; 31 nights; check-out same day; check-out earlier; no check-out | 400, error body |
+| TC-QTE-003 | GET `/api/cabins/{cabinId}/quote` | Invalid dates | Negative | Cabin is free | Check-in yesterday; 31 nights; check-out same day; check-out earlier | 400, message names the rule |
 | TC-QTE-004 | GET `/api/cabins/{cabinId}/quote` | Unknown cabin | Negative | Cabin does not exist | Valid dates | 404, error body |
+| TC-QTE-005 | GET `/api/cabins/{cabinId}/quote` | Missing check-out | Negative | Cabin is free | Check-in only | 400, `fields` names `checkOut` |
 | TC-HIS-001 | GET `/api/bookings/{id}/history` | Read a booking's full history | Positive | Booking created, changed, deleted | Booking id | 200, `CREATED`, `CHANGED`, `DELETED` in order |
 | TC-HIS-002 | GET `/api/bookings/{id}/history` | Unknown booking | Negative | Booking never existed | Unknown id | 404, error body |
 
@@ -81,9 +83,13 @@ Unless a row says otherwise, the precondition is a new cabin created by the test
 | TC-BKG-003 | GET `/api/bookings?cabinId=` | List one cabin's bookings | Positive | Two cabins, one booking each | First cabin's id | 200, only that cabin's booking |
 | TC-BKG-004 | PUT `/api/bookings/{id}` | Change a booking | Positive | Booking exists | New dates | 200, a later GET shows the change |
 | TC-BKG-005 | DELETE `/api/bookings/{id}` | Delete a booking | Positive | Booking exists | Booking id | 204, a later GET returns 404 |
-| TC-BKG-006 | POST, PUT | Invalid booking | Negative | Booking exists for PUT | 0 guests; check-out same day | 400, error body |
-| TC-BKG-007 | GET, PUT, DELETE `/api/bookings/{id}` | Unknown booking | Negative | Booking does not exist | Unknown id | 404, error body |
-| TC-BKG-008 | POST, PUT | Unknown cabin | Negative | Booking exists for PUT | Unknown cabin id | 404, error body |
+| TC-BKG-006 | POST `/api/bookings` | Invalid booking | Negative | Cabin is free | 0 guests; check-out same day | 400, message names the problem |
+| TC-BKG-007 | GET `/api/bookings/{id}` | Read an unknown booking | Negative | Booking does not exist | Unknown id | 404, error body |
+| TC-BKG-008 | POST `/api/bookings` | Book an unknown cabin | Negative | Cabin does not exist | Unknown cabin id | 404, error body |
+| TC-BKG-009 | PUT `/api/bookings/{id}` | Invalid change | Negative | Booking exists | 0 guests; check-out same day | 400, message names the problem |
+| TC-BKG-010 | PUT `/api/bookings/{id}` | Change an unknown booking | Negative | Booking does not exist | Unknown id | 404, error body |
+| TC-BKG-011 | PUT `/api/bookings/{id}` | Move a booking to an unknown cabin | Negative | Booking exists | Unknown cabin id | 404, error body |
+| TC-BKG-012 | DELETE `/api/bookings/{id}` | Delete an unknown booking | Negative | Booking does not exist | Unknown id | 404, error body |
 
 ### 5.4 Cabins
 
@@ -95,8 +101,11 @@ Unless a row says otherwise, the precondition is a new cabin created by the test
 | TC-CAB-004 | GET `/api/cabins` | List cabins | Positive | Cabin exists | None | 200, list includes the new cabin |
 | TC-CAB-005 | PUT `/api/cabins/{id}` | Change a cabin | Positive | Cabin exists | New name and rate | 200, a later GET shows the change |
 | TC-CAB-006 | DELETE `/api/cabins/{id}` | Delete a cabin | Positive | Cabin exists | Cabin id | 204, a later GET returns 404 |
-| TC-CAB-007 | POST, PUT | Invalid cabin | Negative | Cabin exists for PUT | Blank name; sleeps 0; rate -0.01 | 400, `fields` names the field |
-| TC-CAB-008 | GET, PUT, DELETE `/api/cabins/{id}` | Unknown cabin | Negative | Cabin does not exist | Unknown id | 404, error body |
+| TC-CAB-007 | POST `/api/cabins` | Invalid cabin | Negative | None | Blank name; sleeps 0; rate -0.01 | 400, `fields` names the field |
+| TC-CAB-008 | GET `/api/cabins/{id}` | Read an unknown cabin | Negative | Cabin does not exist | Unknown id | 404, error body |
+| TC-CAB-009 | PUT `/api/cabins/{id}` | Invalid change | Negative | Cabin exists | Blank name; sleeps 0; rate -0.01 | 400, `fields` names the field |
+| TC-CAB-010 | PUT `/api/cabins/{id}` | Change an unknown cabin | Negative | Cabin does not exist | Unknown id | 404, error body |
+| TC-CAB-011 | DELETE `/api/cabins/{id}` | Delete an unknown cabin | Negative | Cabin does not exist | Unknown id | 404, error body |
 
 ## 6. Environment and tools
 

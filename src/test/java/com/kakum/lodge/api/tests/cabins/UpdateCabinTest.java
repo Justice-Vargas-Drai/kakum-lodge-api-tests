@@ -60,8 +60,8 @@ class UpdateCabinTest extends BaseTest {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("invalidCabins")
-    @TmsLink("TC-CAB-007")
-    @DisplayName("TC-CAB-007: an invalid change is refused")
+    @TmsLink("TC-CAB-009")
+    @DisplayName("TC-CAB-009: an invalid change is refused")
     @Description("The error must name the field that is wrong.")
     void invalidChangeIsRefused(CabinCase invalid) {
         given().spec(API)
@@ -74,8 +74,8 @@ class UpdateCabinTest extends BaseTest {
     }
 
     @Test
-    @TmsLink("TC-CAB-008")
-    @DisplayName("TC-CAB-008: an unknown cabin cannot be changed")
+    @TmsLink("TC-CAB-010")
+    @DisplayName("TC-CAB-010: an unknown cabin cannot be changed")
     @Description("PUT must not quietly create a new cabin.")
     void unknownCabinIsNotFound() {
         given().spec(API)

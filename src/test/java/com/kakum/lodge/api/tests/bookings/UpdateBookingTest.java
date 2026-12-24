@@ -61,8 +61,8 @@ class UpdateBookingTest extends BaseTest {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("invalidBookings")
-    @TmsLink("TC-BKG-006")
-    @DisplayName("TC-BKG-006: an invalid change is refused")
+    @TmsLink("TC-BKG-009")
+    @DisplayName("TC-BKG-009: an invalid change is refused")
     @Description("A bad change must not overwrite a good booking.")
     void invalidChangeIsRefused(BookingCase invalid) {
         long cabinId = newCabin();
@@ -78,8 +78,8 @@ class UpdateBookingTest extends BaseTest {
     }
 
     @Test
-    @TmsLink("TC-BKG-007")
-    @DisplayName("TC-BKG-007: an unknown booking cannot be changed")
+    @TmsLink("TC-BKG-010")
+    @DisplayName("TC-BKG-010: an unknown booking cannot be changed")
     @Description("PUT must not quietly create a new booking.")
     void unknownBookingIsNotFound() {
         given().spec(API)
@@ -91,8 +91,8 @@ class UpdateBookingTest extends BaseTest {
     }
 
     @Test
-    @TmsLink("TC-BKG-008")
-    @DisplayName("TC-BKG-008: a booking cannot move to an unknown cabin")
+    @TmsLink("TC-BKG-011")
+    @DisplayName("TC-BKG-011: a booking cannot move to an unknown cabin")
     @Description("A booking must belong to a real cabin.")
     void unknownCabinIsRefused() {
         long bookingId = newFrontDeskBooking(newCabin());

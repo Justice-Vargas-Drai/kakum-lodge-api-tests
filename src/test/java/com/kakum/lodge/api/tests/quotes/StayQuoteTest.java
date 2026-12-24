@@ -93,8 +93,8 @@ class StayQuoteTest extends BaseTest {
     }
 
     @Test
-    @TmsLink("TC-QTE-003")
-    @DisplayName("TC-QTE-003: a missing check-out is refused")
+    @TmsLink("TC-QTE-005")
+    @DisplayName("TC-QTE-005: a missing check-out is refused")
     @Description("The error must name the missing value.")
     void missingCheckOutIsRefused() {
         given().spec(API)
