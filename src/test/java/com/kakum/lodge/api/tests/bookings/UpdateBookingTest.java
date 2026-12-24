@@ -13,8 +13,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import java.util.stream.Stream;
-
 import static com.kakum.lodge.api.specs.ResponseSpecs.error;
 import static com.kakum.lodge.api.specs.ResponseSpecs.matches;
 import static io.restassured.RestAssured.given;
@@ -42,8 +40,8 @@ class UpdateBookingTest extends BaseTest {
                 .put(Endpoints.BOOKING, bookingId)
         .then()
                 .spec(matches(HTTP_OK, "booking"))
-                .body("id", equalTo((int) bookingId))
-                .body("cabinId", equalTo((int) cabinId))
+                .body("id", equalTo(Math.toIntExact(bookingId)))
+                .body("cabinId", equalTo(Math.toIntExact(cabinId)))
                 .body("checkIn", equalTo(changed.checkIn()))
                 .body("checkOut", equalTo(changed.checkOut()))
                 .body("guests", equalTo(changed.guests()))
@@ -103,9 +101,5 @@ class UpdateBookingTest extends BaseTest {
                 .put(Endpoints.BOOKING, bookingId)
         .then()
                 .spec(error(HTTP_NOT_FOUND));
-    }
-
-    static Stream<BookingCase> invalidBookings() {
-        return TestDataReader.readCases("bookings/invalid-front-desk-bookings.json", BookingCase.class);
     }
 }

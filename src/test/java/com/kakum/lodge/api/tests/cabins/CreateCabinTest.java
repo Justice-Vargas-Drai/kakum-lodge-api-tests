@@ -62,10 +62,6 @@ class CreateCabinTest extends BaseTest {
         return TestDataReader.readCases("cabins/boundary-cabins.json", CabinCase.class);
     }
 
-    static Stream<CabinCase> invalidCabins() {
-        return TestDataReader.readCases("cabins/invalid-cabins.json", CabinCase.class);
-    }
-
     private static ValidatableResponse postCabin(CabinRequest cabin) {
         return given().spec(API).body(cabin)
                 .when().post(Endpoints.CABINS)

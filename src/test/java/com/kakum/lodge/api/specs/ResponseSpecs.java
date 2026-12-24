@@ -10,6 +10,9 @@ import static org.hamcrest.Matchers.equalTo;
 /** What the contract promises about a response: its status, content type and shape. */
 public final class ResponseSpecs {
 
+    /** Java's HttpURLConnection has no name for 422: a readable request the API still refuses. */
+    public static final int UNPROCESSABLE_CONTENT = 422;
+
     private ResponseSpecs() { }
 
     /** A JSON body that matches a file in src/test/resources/schemas. Extra fields are allowed. */

@@ -17,6 +17,13 @@ public final class IdempotencyKeys {
     /** A unique key padded to an exact length, or a normal one when no length is given. */
     public static String unique(Integer length) {
         String key = unique();
-        return length == null ? key : key + "x".repeat(length - key.length());
+        if (length == null) {
+            return key;
+        }
+        if (length < key.length()) {
+            throw new IllegalArgumentException(
+                    "A unique key needs at least " + key.length() + " characters, but the test data asks for " + length);
+        }
+        return key + "x".repeat(length - key.length());
     }
 }

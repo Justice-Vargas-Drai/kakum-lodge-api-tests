@@ -121,10 +121,6 @@ class InvalidGuestBookingTest extends BaseTest {
                 .body("fields", hasKey("cabinId"));
     }
 
-    static Stream<BookingCase> invalidDates() {
-        return TestDataReader.readCases("bookings/invalid-dates.json", BookingCase.class);
-    }
-
     static Stream<BookingCase> invalidFields() {
         return TestDataReader.readCases("bookings/invalid-fields.json", BookingCase.class);
     }

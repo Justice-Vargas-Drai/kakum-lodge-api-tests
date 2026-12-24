@@ -13,8 +13,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import java.util.stream.Stream;
-
 import static com.kakum.lodge.api.specs.ResponseSpecs.error;
 import static com.kakum.lodge.api.specs.ResponseSpecs.matches;
 import static io.restassured.RestAssured.given;
@@ -43,7 +41,7 @@ class UpdateCabinTest extends BaseTest {
                 .put(Endpoints.CABIN, cabinId)
         .then()
                 .spec(matches(HTTP_OK, "cabin"))
-                .body("id", equalTo((int) cabinId))
+                .body("id", equalTo(Math.toIntExact(cabinId)))
                 .body("name", equalTo(changed.name()))
                 .body("sleeps", equalTo(changed.sleeps()))
                 .body("nightlyRate", comparesEqualTo(changed.nightlyRate()));
@@ -84,9 +82,5 @@ class UpdateCabinTest extends BaseTest {
                 .put(Endpoints.CABIN, UNKNOWN_ID)
         .then()
                 .spec(error(HTTP_NOT_FOUND));
-    }
-
-    static Stream<CabinCase> invalidCabins() {
-        return TestDataReader.readCases("cabins/invalid-cabins.json", CabinCase.class);
     }
 }

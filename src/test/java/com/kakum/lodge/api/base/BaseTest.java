@@ -1,13 +1,17 @@
 package com.kakum.lodge.api.base;
 
+import com.kakum.lodge.api.models.BookingCase;
 import com.kakum.lodge.api.models.BookingData;
 import com.kakum.lodge.api.models.BookingRequest;
+import com.kakum.lodge.api.models.CabinCase;
 import com.kakum.lodge.api.models.CabinRequest;
 import com.kakum.lodge.api.specs.Endpoints;
 import com.kakum.lodge.api.specs.RequestSpecs;
 import com.kakum.lodge.api.utils.IdempotencyKeys;
 import com.kakum.lodge.api.utils.TestDataReader;
 import io.restassured.specification.RequestSpecification;
+
+import java.util.stream.Stream;
 
 import static io.restassured.RestAssured.given;
 import static java.net.HttpURLConnection.HTTP_CREATED;
@@ -43,6 +47,20 @@ public abstract class BaseTest {
         given().spec(API).queryParam("cabinId", cabinId)
                 .when().get(Endpoints.BOOKINGS)
                 .then().statusCode(HTTP_OK).body("size()", equalTo(expected));
+    }
+
+    // Data sources used by more than one test class
+
+    protected static Stream<CabinCase> invalidCabins() {
+        return TestDataReader.readCases("cabins/invalid-cabins.json", CabinCase.class);
+    }
+
+    protected static Stream<BookingCase> invalidBookings() {
+        return TestDataReader.readCases("bookings/invalid-front-desk-bookings.json", BookingCase.class);
+    }
+
+    protected static Stream<BookingCase> invalidDates() {
+        return TestDataReader.readCases("bookings/invalid-dates.json", BookingCase.class);
     }
 
     private static long idOf(RequestSpecification request, String path, Object... pathParams) {

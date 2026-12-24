@@ -4,7 +4,6 @@ import com.kakum.lodge.api.base.BaseTest;
 import com.kakum.lodge.api.models.BookingCase;
 import com.kakum.lodge.api.specs.Endpoints;
 import com.kakum.lodge.api.utils.IdempotencyKeys;
-import com.kakum.lodge.api.utils.TestDataReader;
 import io.qameta.allure.Description;
 import io.qameta.allure.Feature;
 import io.qameta.allure.TmsLink;
@@ -14,7 +13,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
 
 import java.math.BigDecimal;
-import java.util.stream.Stream;
 
 import static com.kakum.lodge.api.specs.ResponseSpecs.error;
 import static com.kakum.lodge.api.specs.ResponseSpecs.matches;
@@ -46,7 +44,7 @@ class StayQuoteTest extends BaseTest {
                 .get(Endpoints.QUOTE, cabinId)
         .then()
                 .spec(matches(HTTP_OK, "quote"))
-                .body("cabinId", equalTo((int) cabinId))
+                .body("cabinId", equalTo(Math.toIntExact(cabinId)))
                 .body("checkIn", equalTo(VALID_BOOKING.checkIn()))
                 .body("checkOut", equalTo(VALID_BOOKING.checkOut()))
                 .body("available", equalTo(true))
@@ -118,9 +116,5 @@ class StayQuoteTest extends BaseTest {
                 .get(Endpoints.QUOTE, UNKNOWN_ID)
         .then()
                 .spec(error(HTTP_NOT_FOUND));
-    }
-
-    static Stream<BookingCase> invalidDates() {
-        return TestDataReader.readCases("bookings/invalid-dates.json", BookingCase.class);
     }
 }

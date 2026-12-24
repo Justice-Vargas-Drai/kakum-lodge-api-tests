@@ -43,7 +43,7 @@ class BookingHistoryTest extends BaseTest {
         .then()
                 .spec(matches(HTTP_OK, "booking-history"))
                 .body("type", contains("CREATED", "CHANGED", "DELETED"))
-                .body("booking.id", everyItem(equalTo((int) bookingId)))
+                .body("booking.id", everyItem(equalTo(Math.toIntExact(bookingId))))
                 .body("booking.guestName",
                         contains(VALID_BOOKING.guestName(), changed.guestName(), changed.guestName()));
     }

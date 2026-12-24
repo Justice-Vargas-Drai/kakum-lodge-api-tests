@@ -47,7 +47,7 @@ class CreateGuestBookingTest extends BaseTest {
         int id = response.extract().path("id");
         BigDecimal total = VALID_CABIN.nightlyRate().multiply(BigDecimal.valueOf(VALID_BOOKING.nights()));
         response.header("Location", endsWith("/api/bookings/" + id))
-                .body("cabinId", equalTo((int) cabinId))
+                .body("cabinId", equalTo(Math.toIntExact(cabinId)))
                 .body("checkIn", equalTo(VALID_BOOKING.checkIn()))
                 .body("checkOut", equalTo(VALID_BOOKING.checkOut()))
                 .body("guests", equalTo(VALID_BOOKING.guests()))

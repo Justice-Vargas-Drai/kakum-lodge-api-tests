@@ -14,6 +14,7 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+import static com.kakum.lodge.api.specs.ResponseSpecs.UNPROCESSABLE_CONTENT;
 import static com.kakum.lodge.api.specs.ResponseSpecs.error;
 import static com.kakum.lodge.api.specs.ResponseSpecs.matches;
 import static io.restassured.RestAssured.given;
@@ -25,8 +26,6 @@ import static org.hamcrest.Matchers.equalTo;
 @Feature("Guest booking")
 @DisplayName("Retry a booking: POST /api/cabins/{cabinId}/bookings")
 class GuestBookingRetryTest extends BaseTest {
-
-    private static final int UNPROCESSABLE_CONTENT = 422;
 
     @Test
     @TmsLink("TC-GBK-002")
@@ -51,7 +50,7 @@ class GuestBookingRetryTest extends BaseTest {
                 .spec(matches(HTTP_CREATED, "guest-booking"))
                 .header(IdempotencyKeys.REPLAYED_HEADER, "true")
                 .header("Location", endsWith("/api/bookings/" + originalId))
-                .body("id", equalTo((int) originalId));
+                .body("id", equalTo(Math.toIntExact(originalId)));
 
         // then the cabin still holds one booking
         expectBookingCount(cabinId, 1);
